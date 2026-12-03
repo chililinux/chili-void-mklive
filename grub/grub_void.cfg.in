@@ -23,6 +23,7 @@ theme=(${voidlive})/boot/grub/themes/voidbr/theme.txt
 export theme
 menu_color_normal=cyan/blue
 menu_color_highlight=white/blue
+export voidlive
 export loaded
 export koptsok
 export disable_gfxterm
@@ -91,6 +92,107 @@ if [ cpuid -l ]; then
 		vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n \
 		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ rd.live.ram
         initrd (${voidlive})/boot/initrd
+    }
+    submenu "Idioma / Language" --class language {
+        menuentry "Português (Brasil)" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=br-abnt2 vconsole.font=ter-v20n \
+		locale.LANG=pt_BR.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "English" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n \
+		locale.LANG=en_US.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "Español" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=es vconsole.font=ter-v20n \
+		locale.LANG=es_ES.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "Italiano" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=it vconsole.font=ter-v20n \
+		locale.LANG=it_IT.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "Deutsch" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=de-latin1 vconsole.font=ter-v20n \
+		locale.LANG=de_DE.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "Français" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=fr-latin1 vconsole.font=ter-v20n \
+		locale.LANG=fr_FR.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "Русский" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=ru vconsole.font=ter-v20n \
+		locale.LANG=ru_RU.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "简体中文" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n \
+		locale.LANG=zh_CN.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "繁體中文" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n \
+		locale.LANG=zh_TW.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "日本語" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=jp106 vconsole.font=ter-v20n \
+		locale.LANG=ja_JP.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
+        menuentry "한국어" --class void --class gnu-linux --class gnu --class os {
+            set gfxpayload="keep"
+            linux (${voidlive})/boot/vmlinuz \
+		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
+		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
+		vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n \
+		locale.LANG=ko_KR.UTF-8 @@BOOT_CMDLINE@@
+            initrd (${voidlive})/boot/initrd
+        }
     }
     menuentry 'Iniciar pelo Disco Rígido' \
         --class harddisk \

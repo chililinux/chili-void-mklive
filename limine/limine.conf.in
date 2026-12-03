@@ -52,6 +52,73 @@ wallpaper_style: stretched
     module_path: boot():/boot/initrd
     cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ live.accessibility live.autologin=anon rd.live.ram
 
+/Idioma / Language
+//Portuguese (Brazil)
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=br-abnt2 vconsole.font=ter-v20n locale.LANG=pt_BR.UTF-8 @@BOOT_CMDLINE@@
+
+//English
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=en_US.UTF-8 @@BOOT_CMDLINE@@
+
+//Spanish
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=es vconsole.font=ter-v20n locale.LANG=es_ES.UTF-8 @@BOOT_CMDLINE@@
+
+//Italian
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=it vconsole.font=ter-v20n locale.LANG=it_IT.UTF-8 @@BOOT_CMDLINE@@
+
+//German
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=de-latin1 vconsole.font=ter-v20n locale.LANG=de_DE.UTF-8 @@BOOT_CMDLINE@@
+
+//French
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=fr-latin1 vconsole.font=ter-v20n locale.LANG=fr_FR.UTF-8 @@BOOT_CMDLINE@@
+
+//Russian
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=ru vconsole.font=ter-v20n locale.LANG=ru_RU.UTF-8 @@BOOT_CMDLINE@@
+
+//Chinese (Simplified)
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=zh_CN.UTF-8 @@BOOT_CMDLINE@@
+
+//Chinese (Traditional)
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=zh_TW.UTF-8 @@BOOT_CMDLINE@@
+
+//Japanese
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=jp106 vconsole.font=ter-v20n locale.LANG=ja_JP.UTF-8 @@BOOT_CMDLINE@@
+
+//Korean
+    protocol: linux
+    path: boot():/boot/vmlinuz
+    module_path: boot():/boot/initrd
+    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=ko_KR.UTF-8 @@BOOT_CMDLINE@@
+
 /Executar Memtest86+ (teste de RAM)
     protocol: multiboot1
     path: boot():/boot/memtest.bin

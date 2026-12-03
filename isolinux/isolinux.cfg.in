@@ -53,6 +53,70 @@ MENU LABEL @@BOOT_TITLE@@ @@KERNVER@@ @@ARCH@@ com voz (^RAM)@@AUTOLOGIN_LABEL@@
 KERNEL /boot/vmlinuz
 APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ live.accessibility live.autologin rd.live.ram
 
+MENU BEGIN language
+MENU TITLE Idioma / Language
+MENU LABEL Idioma / ^Language
+
+LABEL lang0
+MENU LABEL Portuguese (Brazil)
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=br-abnt2 vconsole.font=ter-v20n locale.LANG=pt_BR.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang1
+MENU LABEL English
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=en_US.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang2
+MENU LABEL Spanish
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=es vconsole.font=ter-v20n locale.LANG=es_ES.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang3
+MENU LABEL Italian
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=it vconsole.font=ter-v20n locale.LANG=it_IT.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang4
+MENU LABEL German
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=de-latin1 vconsole.font=ter-v20n locale.LANG=de_DE.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang5
+MENU LABEL French
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=fr-latin1 vconsole.font=ter-v20n locale.LANG=fr_FR.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang6
+MENU LABEL Russian
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=ru vconsole.font=ter-v20n locale.LANG=ru_RU.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang7
+MENU LABEL Chinese (Simplified)
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=zh_CN.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang8
+MENU LABEL Chinese (Traditional)
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=zh_TW.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang9
+MENU LABEL Japanese
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=jp106 vconsole.font=ter-v20n locale.LANG=ja_JP.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL lang10
+MENU LABEL Korean
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=ko_KR.UTF-8 @@BOOT_CMDLINE@@
+
+LABEL langback
+MENU LABEL < Voltar / Back
+MENU EXIT
+MENU END
+
 LABEL c
 MENU LABEL Iniciar pelo primeiro HD encontrado pela BIOS
 COM32 chain.c32

@@ -6,7 +6,7 @@
 # mkiso
 #
 # Created: 2023/09/18 - 09:05
-# Updated: ter 24 nov 2026 01:49:05 -04
+# Updated: qui 03 dez 2026 15:03:21 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -53,7 +53,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='0.11.32-20261124'
+readonly _VERSION_='0.11.33-20261203'
 
 # Guarda os argumentos originais ANTES de qualquer filtragem, para que uma
 # eventual re-execução via elevate_to_root() (sh_checkroot) preserve exatamente
@@ -744,6 +744,20 @@ sh_reconfigure_pass1() {
 			sed -e "s/\#\(${LOCALE}.*\)/\1/g" -i "$ROOTFS"/etc/default/libc-locales
 		fi
 	'
+}
+
+sh_enable_live_locales() {
+	# Locales oferecidos no submenu "Idioma / Language" do boot. Ficam
+	# gerados na ISO (pelo xbps-reconfigure -a do pass2), para o
+	# dracut/vmklive/locale.sh não precisar gerar nada durante o boot.
+	# Sem print_step, para não alterar a contagem de passos (STEP_COUNT_FLAVOR).
+	local loc
+	local -a live_locales=(pt_BR en_US es_ES it_IT de_DE fr_FR ru_RU zh_CN zh_TW ja_JP ko_KR)
+
+	[[ -f "$ROOTFS"/etc/default/libc-locales ]] || return 0
+	for loc in "${live_locales[@]}"; do
+		sed -e "s/^#\(${loc}\.UTF-8 UTF-8\)/\1/" -i "$ROOTFS"/etc/default/libc-locales
+	done
 }
 
 sh_reconfigure_pass2() {
@@ -1888,6 +1902,7 @@ sh_install_rootfs() {
 	install_packages
 	install_skel_root
 	sh_configure_void_install_desktop
+	sh_enable_live_locales
 	sh_reconfigure_pass2
 	finish_clean
 }
