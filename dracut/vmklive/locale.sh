@@ -23,6 +23,7 @@ esac
 
 # also enable this locale in newroot.
 echo "LANG=$LOCALE" >$NEWROOT/etc/locale.conf
+echo "LANGUAGE=${LOCALE%%.*}" >>$NEWROOT/etc/locale.conf
 echo "LC_COLLATE=C" >>$NEWROOT/etc/locale.conf
 echo "LC_ALL=$LOCALE" >>$NEWROOT/etc/locale.conf
 
