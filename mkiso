@@ -6,7 +6,7 @@
 # mkiso
 #
 # Created: 2023/09/18 - 09:05
-# Updated: qui 03 dez 2026 15:03:21 -04
+# Updated: qui 03 dez 2026 23:30:49 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -53,7 +53,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='0.11.33-20261203'
+readonly _VERSION_='0.11.34-20261203'
 
 # Guarda os argumentos originais ANTES de qualquer filtragem, para que uma
 # eventual re-execução via elevate_to_root() (sh_checkroot) preserve exatamente
@@ -1144,7 +1144,8 @@ cleanup_rootfs() {
 # --autologin=false (ou multi) a entrada principal já é login normal,
 # então remove o bloco inteiro pra não ficar repetida.
 # @@AUTOLOGIN_LABEL@@ marca no nome as entradas que fazem autologin
-# (principal, RAM, com voz): " (login automático)" ou vazio.
+# (principal, RAM, com voz): " (@@T_AUTOLOGIN@@)" ou vazio -- o texto
+# traduzido entra depois, em sh_boot_menu_languages.
 sh_boot_menu_noautologin_entry() {
 	local cfg="$1"
 	if ! $AUTOLOGIN || $MAKE_MULTI; then
@@ -1152,8 +1153,85 @@ sh_boot_menu_noautologin_entry() {
 			-e 's/@@AUTOLOGIN_LABEL@@//g' "$cfg"
 	else
 		sed -i -e '/@@NOAUTOLOGIN_\(BEGIN\|END\)@@/d' \
-			-e 's/@@AUTOLOGIN_LABEL@@/ (login automático)/g' "$cfg"
+			-e 's/@@AUTOLOGIN_LABEL@@/ (@@T_AUTOLOGIN@@)/g' "$cfg"
 	fi
+}
+
+# Idiomas do menu de boot. O menu abre numa lista de idiomas; cada idioma
+# tem o menu normal (Instalar, live, RAM, com voz...) já traduzido. O
+# bloco entre #@@LANG_BEGIN@@ e #@@LANG_END@@ de cada template é repetido
+# uma vez por idioma, trocando @@LOCALE@@, @@KEYMAP@@ e os @@T_*@@.
+# Campos: locale|keymap|nome GRUB|nome Limine/isolinux|instalar|login
+# automático|login normal|com voz -- e, a partir do 9º campo, os mesmos 4
+# textos para Limine/isolinux, que só mostram letras ocidentais (página
+# de código 437). O primeiro idioma é o padrão e usa -l/-k (LOCALE/KEYMAP).
+sh_boot_langs() {
+	BOOT_LANGS=(
+		"${LOCALE}|${KEYMAP}|Português (Brasil)|Portuguese (Brazil)|Instalar VoidBR|login automático|login normal|com voz"
+		"en_US.UTF-8|us|English|English|Install VoidBR|automatic login|normal login|with voice"
+		"es_ES.UTF-8|es|Español|Spanish|Instalar VoidBR|inicio de sesión automático|inicio de sesión normal|con voz"
+		"it_IT.UTF-8|it|Italiano|Italian|Installa VoidBR|accesso automatico|accesso normale|con voce"
+		"de_DE.UTF-8|de-latin1|Deutsch|German|VoidBR installieren|automatische Anmeldung|normale Anmeldung|mit Sprachausgabe"
+		"fr_FR.UTF-8|fr-latin1|Français|French|Installer VoidBR|connexion automatique|connexion normale|avec voix"
+		"ru_RU.UTF-8|ru|Русский|Russian|Установить VoidBR|автоматический вход|обычный вход|с озвучкой|Install VoidBR|automatic login|normal login|with voice"
+		"zh_CN.UTF-8|us|简体中文|Chinese (Simplified)|安装 VoidBR|自动登录|普通登录|语音朗读|Install VoidBR|automatic login|normal login|with voice"
+		"zh_TW.UTF-8|us|繁體中文|Chinese (Traditional)|安裝 VoidBR|自動登入|一般登入|語音朗讀|Install VoidBR|automatic login|normal login|with voice"
+		"ja_JP.UTF-8|jp106|日本語|Japanese|VoidBR をインストール|自動ログイン|通常ログイン|音声読み上げ|Install VoidBR|automatic login|normal login|with voice"
+		"ko_KR.UTF-8|us|한국어|Korean|VoidBR 설치|자동 로그인|일반 로그인|음성 안내|Install VoidBR|automatic login|normal login|with voice"
+	)
+}
+
+# sh_boot_menu_languages <arquivo> <limine|grub|isolinux>
+sh_boot_menu_languages() {
+	local cfg="$1" kind="$2"
+	local block entry body out="" i=0 name first=""
+	local loc kmap gname aname tinst tauto tnorm tvoice ainst aauto anorm avoice
+
+	sh_boot_langs
+	block=$(sed -n '/^#@@LANG_BEGIN@@$/,/^#@@LANG_END@@$/{/^#@@LANG_\(BEGIN\|END\)@@$/d;p}' "$cfg")
+
+	for entry in "${BOOT_LANGS[@]}"; do
+		IFS='|' read -r loc kmap gname aname tinst tauto tnorm tvoice ainst aauto anorm avoice <<<"$entry"
+		name="$gname"
+		if [[ "$kind" != grub ]]; then
+			name="$aname"
+			[[ -n "$ainst" ]] && { tinst="$ainst"; tauto="$aauto"; tnorm="$anorm"; tvoice="$avoice"; }
+		fi
+		body=$(sed -e "s|@@LOCALE@@|${loc}|g" \
+			-e "s|@@KEYMAP@@|${kmap}|g" \
+			-e "s|@@T_INSTALL@@|${tinst}|g" \
+			-e "s|@@T_AUTOLOGIN@@|${tauto}|g" \
+			-e "s|@@T_NORMAL@@|${tnorm}|g" \
+			-e "s|@@T_VOICE@@|${tvoice}|g" <<<"$block")
+
+		case "$kind" in
+		limine)
+			# primeiro idioma já aberto (/+), os demais fechados
+			body=$(sed 's|^/|//|' <<<"$body")
+			((i == 0)) && first="${name}/$(sed -n '0,/^\/\//s|^//||p' <<<"$body")"
+			out+="/$( ((i == 0)) && printf '+')${name}"$'\n'"${body}"$'\n\n'
+			;;
+		grub)
+			out+="    submenu \"${name}\" --class language {"$'\n'"${body}"$'\n'"    }"$'\n'
+			;;
+		isolinux)
+			# LABEL precisa ser único no arquivo todo: sufixo _<n> por idioma.
+			# MENU DEFAULT sai: o padrão (timeout) é o ONTIMEOUT install_0.
+			body=$(sed -e "s/^LABEL \(.*\)/LABEL \1_${i}/" -e '/^MENU DEFAULT$/d' <<<"$body")
+			out+="MENU BEGIN lang${i}"$'\n'"MENU TITLE ${name}"$'\n'"MENU LABEL ${name}"$'\n\n'
+			out+="${body}"$'\n'"LABEL back${i}"$'\n'"MENU LABEL < Idioma / Language"$'\n'"MENU EXIT"$'\n'"MENU END"$'\n\n'
+			;;
+		esac
+		((++i))
+	done
+
+	# troca o bloco do template pelos blocos gerados
+	printf '%s' "$out" >"${cfg}.langs"
+	sed -i -e '/^#@@LANG_BEGIN@@$/,/^#@@LANG_END@@$/{/^#@@LANG_END@@$/!d;r '"${cfg}.langs"'
+d}' "$cfg"
+	rm -f "${cfg}.langs"
+	[[ "$kind" == limine ]] && sed -i "s|@@DEFAULT_ENTRY@@|${first}|" "$cfg"
+	return 0
 }
 
 generate_isolinux_boot() {
@@ -1171,13 +1249,12 @@ generate_isolinux_boot() {
 
 	run_cmd_new sed -i -e "s|@@SPLASHIMAGE@@|$(basename "${SPLASH_IMAGE}")|" \
 		-e "s|@@KERNVER@@|${KERNELVERSION}|" \
-		-e "s|@@KEYMAP@@|${KEYMAP}|" \
 		-e "s|@@ARCH@@|$BASE_ARCH|" \
-		-e "s|@@LOCALE@@|${LOCALE}|" \
 		-e "s|@@BOOT_TITLE@@|${BOOT_TITLE}|" \
 		-e "s|@@BOOT_CMDLINE@@|${BOOT_CMDLINE}|" \
 		"$ISOLINUX_DIR"/isolinux.cfg
 	sh_boot_menu_noautologin_entry "$ISOLINUX_DIR"/isolinux.cfg
+	sh_boot_menu_languages "$ISOLINUX_DIR"/isolinux.cfg isolinux
 
 	# include memtest86+
 	#run_cmd_new cp -f "$HOSTDIR"/boot/memtest.bin "$BOOT_DIR"
@@ -1189,12 +1266,11 @@ generate_limine_boot() {
 	{
 		run_cmd_new cp -f limine/limine.conf.in "$LIMINE_DIR"/limine.conf
 		run_cmd_new sed -i -e "s|@@KERNVER@@|${KERNELVERSION}|" \
-			-e "s|@@KEYMAP@@|${KEYMAP}|" \
 			-e "s|@@ARCH@@|$BASE_ARCH|" \
 			-e "s|@@BOOT_TITLE@@|${BOOT_TITLE}|" \
-			-e "s|@@BOOT_CMDLINE@@|${BOOT_CMDLINE}|" \
-			-e "s|@@LOCALE@@|${LOCALE}|" "$LIMINE_DIR"/limine.conf
+			-e "s|@@BOOT_CMDLINE@@|${BOOT_CMDLINE}|" "$LIMINE_DIR"/limine.conf
 		sh_boot_menu_noautologin_entry "$LIMINE_DIR"/limine.conf
+		sh_boot_menu_languages "$LIMINE_DIR"/limine.conf limine
 
 		# Wallpaper do tema (referenciado no limine.conf via
 		# "boot():/boot/limine/voidbr-tokyonight.png"). O pacote
@@ -1231,12 +1307,11 @@ generate_grub_efi_boot() {
 		run_cmd_new cp -f grub/grub_void.cfg.in "$GRUB_DIR"/grub_void.cfg
 		run_cmd_new sed -i -e "s|@@SPLASHIMAGE@@|$(basename "${SPLASH_IMAGE}")|" \
 			-e "s|@@KERNVER@@|${KERNELVERSION}|" \
-			-e "s|@@KEYMAP@@|${KEYMAP}|" \
 			-e "s|@@ARCH@@|$BASE_ARCH|" \
 			-e "s|@@BOOT_TITLE@@|${BOOT_TITLE}|" \
-			-e "s|@@BOOT_CMDLINE@@|${BOOT_CMDLINE}|" \
-			-e "s|@@LOCALE@@|${LOCALE}|" "$GRUB_DIR"/grub_void.cfg
+			-e "s|@@BOOT_CMDLINE@@|${BOOT_CMDLINE}|" "$GRUB_DIR"/grub_void.cfg
 		sh_boot_menu_noautologin_entry "$GRUB_DIR"/grub_void.cfg
+		sh_boot_menu_languages "$GRUB_DIR"/grub_void.cfg grub
 		run_cmd_new mkdir -p "$GRUB_DIR"/fonts
 		run_cmd_new cp -f "$GRUB_DATADIR"/unicode.pf2 "$GRUB_DIR"/fonts
 

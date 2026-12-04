@@ -2,7 +2,7 @@
 # Author: Vilmar Catafesta <vcatafesta@gmail.com>
 
 timeout: 10
-default_entry: 1
+default_entry: @@DEFAULT_ENTRY@@
 verbose: no
 term_palette: 1e1e2e;f38ba8;a6e3a1;f9e2af;89b4fa;f5c2e7;94e2d5;cdd6f4
 term_palette_bright: 585b70;f38ba8;a6e3a1;f9e2af;89e2b4;f5c2e7;94e2d5;cdd6f4
@@ -14,7 +14,8 @@ interface_branding:
 wallpaper: boot():/boot/limine/voidbr-tokyonight.png
 wallpaper_style: stretched
 
-/Instalar VoidBR @@KERNVER@@ (@@ARCH@@)
+#@@LANG_BEGIN@@
+/@@T_INSTALL@@ @@KERNVER@@ (@@ARCH@@)
     protocol: linux
     path: boot():/boot/vmlinuz
     module_path: boot():/boot/initrd
@@ -27,7 +28,7 @@ wallpaper_style: stretched
     cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@
 
 #@@NOAUTOLOGIN_BEGIN@@
-/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) (login normal: anon/voidlinux)
+/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) (@@T_NORMAL@@: anon/voidlinux)
     protocol: linux
     path: boot():/boot/vmlinuz
     module_path: boot():/boot/initrd
@@ -40,84 +41,18 @@ wallpaper_style: stretched
     module_path: boot():/boot/initrd
     cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ rd.live.ram
 
-/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) com voz@@AUTOLOGIN_LABEL@@
+/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) @@T_VOICE@@@@AUTOLOGIN_LABEL@@
     protocol: linux
     path: boot():/boot/vmlinuz
     module_path: boot():/boot/initrd
     cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ live.accessibility live.autologin=anon
 
-/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) com voz (RAM)@@AUTOLOGIN_LABEL@@
+/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) @@T_VOICE@@ (RAM)@@AUTOLOGIN_LABEL@@
     protocol: linux
     path: boot():/boot/vmlinuz
     module_path: boot():/boot/initrd
     cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ live.accessibility live.autologin=anon rd.live.ram
-
-/Idioma / Language
-//Portuguese (Brazil)
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=br-abnt2 vconsole.font=ter-v20n locale.LANG=pt_BR.UTF-8 @@BOOT_CMDLINE@@
-
-//English
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=en_US.UTF-8 @@BOOT_CMDLINE@@
-
-//Spanish
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=es vconsole.font=ter-v20n locale.LANG=es_ES.UTF-8 @@BOOT_CMDLINE@@
-
-//Italian
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=it vconsole.font=ter-v20n locale.LANG=it_IT.UTF-8 @@BOOT_CMDLINE@@
-
-//German
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=de-latin1 vconsole.font=ter-v20n locale.LANG=de_DE.UTF-8 @@BOOT_CMDLINE@@
-
-//French
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=fr-latin1 vconsole.font=ter-v20n locale.LANG=fr_FR.UTF-8 @@BOOT_CMDLINE@@
-
-//Russian
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=ru vconsole.font=ter-v20n locale.LANG=ru_RU.UTF-8 @@BOOT_CMDLINE@@
-
-//Chinese (Simplified)
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=zh_CN.UTF-8 @@BOOT_CMDLINE@@
-
-//Chinese (Traditional)
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=zh_TW.UTF-8 @@BOOT_CMDLINE@@
-
-//Japanese
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=jp106 vconsole.font=ter-v20n locale.LANG=ja_JP.UTF-8 @@BOOT_CMDLINE@@
-
-//Korean
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=us vconsole.font=ter-v20n locale.LANG=ko_KR.UTF-8 @@BOOT_CMDLINE@@
+#@@LANG_END@@
 
 /Executar Memtest86+ (teste de RAM)
     protocol: multiboot1
