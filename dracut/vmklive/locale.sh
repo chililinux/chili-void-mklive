@@ -28,10 +28,17 @@ echo "LC_COLLATE=C" >>$NEWROOT/etc/locale.conf
 echo "LC_ALL=$LOCALE" >>$NEWROOT/etc/locale.conf
 
 # set keymap too.
+# Com o voidbr-keyboard (pacote voidbr-utils) grava no rc.conf o KEYMAP e o
+# teclado gráfico equivalente (XKB_LAYOUT, XKB_MODEL, XKB_VARIANT, XKB_OPTIONS),
+# que os ambientes gráficos do VoidBR leem. Sem ele, grava só o KEYMAP.
 if [ -f ${NEWROOT}/etc/vconsole.conf ]; then
 	sed -e "s,^KEYMAP=.*,KEYMAP=$KEYMAP," -i $NEWROOT/etc/vconsole.conf
 elif [ -f ${NEWROOT}/etc/rc.conf ]; then
-	sed -e "s,^#\?KEYMAP=.*,KEYMAP=$KEYMAP," -i $NEWROOT/etc/rc.conf
+	if [ -x ${NEWROOT}/usr/local/bin/voidbr-keyboard ]; then
+		chroot ${NEWROOT} /usr/local/bin/voidbr-keyboard --quiet "$KEYMAP"
+	else
+		sed -e "s,^#\?KEYMAP=.*,KEYMAP=$KEYMAP," -i $NEWROOT/etc/rc.conf
+	fi
 fi
 
 sed -e "s|#\?en_US.UTF-8 UTF-8|#en_US.UTF-8 UTF-8|g" -i $NEWROOT/etc/default/libc-locales
