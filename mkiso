@@ -6,7 +6,7 @@
 # mkiso
 #
 # Created: 2023/09/18 - 09:05
-# Updated: qui 03 dez 2026 23:30:49 -04
+# Updated: ter 15 dez 2026 22:35:49 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -2067,8 +2067,8 @@ sh_make_iso() {
 	: ${DEFAULT_SERVICE_LIST:=agetty-tty1 agetty-tty2 agetty-tty3 agetty-tty4 agetty-tty5 agetty-tty6 dbus socklog-unix nanoklogd udevd sshd NetworkManager chronyd}
 	if $MAKE_X; then
 		# sddm em todos os flavors; exceções: umbriel e cosmic (greetd).
-		# O lightdm que o voidbr-gui-common ainda traz fica instalado, mas
-		# não é habilitado.
+		# O lightdm continua instalado pelos metas (voidbr-gui-common,
+		# voidbr-xfce e voidbr-enlightenment), mas não é habilitado.
 		if $MAKE_UMBRIEL; then
 			: ${ADDITIONAL_SERVICE_LIST:=greetd}
 		elif $MAKE_COSMIC; then
