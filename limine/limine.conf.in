@@ -52,18 +52,6 @@ wallpaper_style: stretched
     path: boot():/boot/vmlinuz
     module_path: boot():/boot/initrd
     cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ @@TTY_AUTOLOGIN@@ rd.live.ram
-
-/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) @@T_VOICE@@@@AUTOLOGIN_LABEL@@
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ live.accessibility live.autologin=anon
-
-/@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) @@T_VOICE@@ (RAM)@@AUTOLOGIN_LABEL@@
-    protocol: linux
-    path: boot():/boot/vmlinuz
-    module_path: boot():/boot/initrd
-    cmdline: root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ live.accessibility live.autologin=anon rd.live.ram
 #@@LANG_END@@
 
 /Executar Memtest86+ (teste de RAM)

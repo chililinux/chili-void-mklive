@@ -6,7 +6,7 @@
 # mkiso
 #
 # Created: 2023/09/18 - 09:05
-# Updated: qua 16 dez 2026 10:50:55 -04
+# Updated: qua 16 dez 2026 11:06:23 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -53,7 +53,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='0.11.36-20261216'
+readonly _VERSION_='0.11.37-20261216'
 
 # Guarda os argumentos originais ANTES de qualquer filtragem, para que uma
 # eventual re-execução via elevate_to_root() (sh_checkroot) preserve exatamente
@@ -1144,7 +1144,7 @@ cleanup_rootfs() {
 # --autologin=false (ou multi) a entrada principal já é login normal,
 # então remove o bloco inteiro pra não ficar repetida.
 # @@AUTOLOGIN_LABEL@@ marca no nome as entradas que fazem autologin
-# (principal, RAM, com voz): " (@@T_AUTOLOGIN@@)" ou vazio -- o texto
+# (principal, RAM, com e zerar persistência): " (@@T_AUTOLOGIN@@)" ou vazio -- o texto
 # traduzido entra depois, em sh_boot_menu_languages.
 sh_boot_menu_noautologin_entry() {
 	local cfg="$1"
@@ -1165,27 +1165,27 @@ sh_boot_menu_noautologin_entry() {
 }
 
 # Idiomas do menu de boot. O menu abre numa lista de idiomas; cada idioma
-# tem o menu normal (Instalar, live, RAM, com voz...) já traduzido. O
+# tem o menu normal (Instalar, live, persistência, RAM...) já traduzido. O
 # bloco entre #@@LANG_BEGIN@@ e #@@LANG_END@@ de cada template é repetido
 # uma vez por idioma, trocando @@LOCALE@@, @@KEYMAP@@ e os @@T_*@@.
 # Campos: locale|keymap|nome GRUB|nome Limine/isolinux|instalar|login
-# automático|login normal|com voz|com persistência|zerar persistência -- e,
-# a partir do 11º campo, os mesmos 6 textos para Limine/isolinux, que só
+# automático|login normal|com persistência|zerar persistência -- e, a
+# partir do 10º campo, os mesmos 5 textos para Limine/isolinux, que só
 # mostram letras ocidentais (página de código 437). O primeiro idioma é o
 # padrão e usa -l/-k (LOCALE/KEYMAP).
 sh_boot_langs() {
 	BOOT_LANGS=(
-		"${LOCALE}|${KEYMAP}|Português (Brasil)|Portuguese (Brazil)|Instalar VoidBR|login automático|login normal|com voz|com persistência|zerar persistência"
-		"en_US.UTF-8|us|English|English|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
-		"es_ES.UTF-8|es|Español|Spanish|Instalar VoidBR|inicio de sesión automático|inicio de sesión normal|con voz|con persistencia|borrar persistencia"
-		"it_IT.UTF-8|it|Italiano|Italian|Installa VoidBR|accesso automatico|accesso normale|con voce|con persistenza|azzera persistenza"
-		"de_DE.UTF-8|de-latin1|Deutsch|German|VoidBR installieren|automatische Anmeldung|normale Anmeldung|mit Sprachausgabe|mit Persistenz|Persistenz zurücksetzen"
-		"fr_FR.UTF-8|fr-latin1|Français|French|Installer VoidBR|connexion automatique|connexion normale|avec voix|avec persistance|réinitialiser la persistance"
-		"ru_RU.UTF-8|ru|Русский|Russian|Установить VoidBR|автоматический вход|обычный вход|с озвучкой|с сохранением изменений|сбросить сохранённые изменения|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
-		"zh_CN.UTF-8|us|简体中文|Chinese (Simplified)|安装 VoidBR|自动登录|普通登录|语音朗读|保存更改|清除已保存的更改|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
-		"zh_TW.UTF-8|us|繁體中文|Chinese (Traditional)|安裝 VoidBR|自動登入|一般登入|語音朗讀|保存變更|清除已保存的變更|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
-		"ja_JP.UTF-8|jp106|日本語|Japanese|VoidBR をインストール|自動ログイン|通常ログイン|音声読み上げ|変更を保存|保存した変更を消去|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
-		"ko_KR.UTF-8|us|한국어|Korean|VoidBR 설치|자동 로그인|일반 로그인|음성 안내|변경 사항 저장|저장된 변경 사항 초기화|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
+		"${LOCALE}|${KEYMAP}|Português (Brasil)|Portuguese (Brazil)|Instalar VoidBR|login automático|login normal|com persistência|zerar persistência"
+		"en_US.UTF-8|us|English|English|Install VoidBR|automatic login|normal login|with persistence|reset persistence"
+		"es_ES.UTF-8|es|Español|Spanish|Instalar VoidBR|inicio de sesión automático|inicio de sesión normal|con persistencia|borrar persistencia"
+		"it_IT.UTF-8|it|Italiano|Italian|Installa VoidBR|accesso automatico|accesso normale|con persistenza|azzera persistenza"
+		"de_DE.UTF-8|de-latin1|Deutsch|German|VoidBR installieren|automatische Anmeldung|normale Anmeldung|mit Persistenz|Persistenz zurücksetzen"
+		"fr_FR.UTF-8|fr-latin1|Français|French|Installer VoidBR|connexion automatique|connexion normale|avec persistance|réinitialiser la persistance"
+		"ru_RU.UTF-8|ru|Русский|Russian|Установить VoidBR|автоматический вход|обычный вход|с сохранением изменений|сбросить сохранённые изменения|Install VoidBR|automatic login|normal login|with persistence|reset persistence"
+		"zh_CN.UTF-8|us|简体中文|Chinese (Simplified)|安装 VoidBR|自动登录|普通登录|保存更改|清除已保存的更改|Install VoidBR|automatic login|normal login|with persistence|reset persistence"
+		"zh_TW.UTF-8|us|繁體中文|Chinese (Traditional)|安裝 VoidBR|自動登入|一般登入|保存變更|清除已保存的變更|Install VoidBR|automatic login|normal login|with persistence|reset persistence"
+		"ja_JP.UTF-8|jp106|日本語|Japanese|VoidBR をインストール|自動ログイン|通常ログイン|変更を保存|保存した変更を消去|Install VoidBR|automatic login|normal login|with persistence|reset persistence"
+		"ko_KR.UTF-8|us|한국어|Korean|VoidBR 설치|자동 로그인|일반 로그인|변경 사항 저장|저장된 변경 사항 초기화|Install VoidBR|automatic login|normal login|with persistence|reset persistence"
 	)
 }
 
@@ -1193,19 +1193,19 @@ sh_boot_langs() {
 sh_boot_menu_languages() {
 	local cfg="$1" kind="$2"
 	local block entry body out="" i=0 name first=""
-	local loc kmap gname aname tinst tauto tnorm tvoice tpers treset
-	local ainst aauto anorm avoice apers areset
+	local loc kmap gname aname tinst tauto tnorm tpers treset
+	local ainst aauto anorm apers areset
 
 	sh_boot_langs
 	block=$(sed -n '/^#@@LANG_BEGIN@@$/,/^#@@LANG_END@@$/{/^#@@LANG_\(BEGIN\|END\)@@$/d;p}' "$cfg")
 
 	for entry in "${BOOT_LANGS[@]}"; do
-		IFS='|' read -r loc kmap gname aname tinst tauto tnorm tvoice tpers treset \
-			ainst aauto anorm avoice apers areset <<<"$entry"
+		IFS='|' read -r loc kmap gname aname tinst tauto tnorm tpers treset \
+			ainst aauto anorm apers areset <<<"$entry"
 		name="$gname"
 		if [[ "$kind" != grub ]]; then
 			name="$aname"
-			[[ -n "$ainst" ]] && { tinst="$ainst"; tauto="$aauto"; tnorm="$anorm"; tvoice="$avoice"
+			[[ -n "$ainst" ]] && { tinst="$ainst"; tauto="$aauto"; tnorm="$anorm"
 				tpers="$apers"; treset="$areset"; }
 		fi
 		body=$(sed -e "s|@@LOCALE@@|${loc}|g" \
@@ -1213,7 +1213,6 @@ sh_boot_menu_languages() {
 			-e "s|@@T_INSTALL@@|${tinst}|g" \
 			-e "s|@@T_AUTOLOGIN@@|${tauto}|g" \
 			-e "s|@@T_NORMAL@@|${tnorm}|g" \
-			-e "s|@@T_VOICE@@|${tvoice}|g" \
 			-e "s|@@T_PERSIST@@|${tpers}|g" \
 			-e "s|@@T_RESET@@|${treset}|g" <<<"$block")
 
@@ -2115,9 +2114,9 @@ sh_make_iso() {
 	# Dispara o void-install sozinho, mas SOMENTE quando a entrada
 	# "Instalar" do menu de boot foi escolhida (identificada pelo
 	# parâmetro exclusivo voidbr.autoinstall no cmdline — não usar
-	# live.autologin sozinho aqui, pois a entrada de acessibilidade
-	# (linuxa11y) também usa live.autologin e NÃO deve abrir o instalador).
-	# Qualquer outra entrada de boot (linux, linuxram, linuxa11y, sessão
+	# live.autologin sozinho aqui, pois as entradas do live da ISO base
+	# também usam live.autologin e NÃO devem abrir o instalador).
+	# Qualquer outra entrada de boot (linux, linuxram, persistência, sessão
 	# gráfica normal) continua se comportando exatamente como antes.
 	print_step "Configurando autoexec do void-install (tty1) : $ROOTFS/etc/skel/.bash_profile"
 	mkdir -p "$ROOTFS/etc/skel"
