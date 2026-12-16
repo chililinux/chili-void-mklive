@@ -6,7 +6,7 @@
 # mkiso
 #
 # Created: 2023/09/18 - 09:05
-# Updated: qua 16 dez 2026 11:06:23 -04
+# Updated: qua 16 dez 2026 17:10:22 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -53,7 +53,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='0.11.37-20261216'
+readonly _VERSION_='0.11.38-20261216'
 
 # Guarda os argumentos originais ANTES de qualquer filtragem, para que uma
 # eventual re-execução via elevate_to_root() (sh_checkroot) preserve exatamente
@@ -1028,11 +1028,13 @@ sh_configure_sddm_last_session() {
 	# sh_set_edition_os_release), a mesma fonte que o hook de autologin do
 	# dracut (display-manager-autologin.sh) usa; a busca do .desktop também é
 	# a mesma: EDITION e depois voidbr-<EDITION>, primeiro em wayland-sessions
-	# e depois em xsessions, sem diferenciar maiúsculas/minúsculas (o LXDE é
-	# LXDE.desktop). Assim greeter e autologin escolhem sempre a mesma sessão.
+	# e depois em xsessions (no Enlightenment, xsessions primeiro), sem
+	# diferenciar maiúsculas/minúsculas (o LXDE é LXDE.desktop). Assim greeter
+	# e autologin escolhem sempre a mesma sessão.
 	local statedir="$ROOTFS/var/lib/sddm"
 	local statefile="$statedir/state.conf"
-	local flavor="" cand f b found=""
+	local flavor="" cand d f b found=""
+	local dirs=(wayland-sessions xsessions)
 
 	# umbriel/cosmic usam greetd; multi começa na primeira sessão
 	if $MAKE_UMBRIEL || $MAKE_COSMIC; then
@@ -1052,17 +1054,21 @@ sh_configure_sddm_last_session() {
 	case "$flavor" in
 	xfce-base) flavor=xfce ;;
 	install) flavor=void-install ;;
+	# enlightenment.desktop existe nas duas pastas; a edição do VoidBR é X11
+	enlightenment) dirs=(xsessions wayland-sessions) ;;
 	esac
 
 	for cand in "$flavor" "voidbr-${flavor}"; do
-		for f in "$ROOTFS"/usr/share/wayland-sessions/*.desktop "$ROOTFS"/usr/share/xsessions/*.desktop; do
-			[[ -f "$f" ]] || continue
-			b="${f##*/}"
-			b="${b%.desktop}"
-			if [[ "${b,,}" == "$cand" ]]; then
-				found="${f#"$ROOTFS"}"
-				break 2
-			fi
+		for d in "${dirs[@]}"; do
+			for f in "$ROOTFS"/usr/share/"$d"/*.desktop; do
+				[[ -f "$f" ]] || continue
+				b="${f##*/}"
+				b="${b%.desktop}"
+				if [[ "${b,,}" == "$cand" ]]; then
+					found="${f#"$ROOTFS"}"
+					break 3
+				fi
+			done
 		done
 	done
 

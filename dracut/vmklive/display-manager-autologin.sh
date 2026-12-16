@@ -15,6 +15,11 @@ configure_normal_dm_autologin() {
 	# valor se um .desktop com esse nome realmente existir (evita
 	# confiar num EDITION que não bate com nada instalado de verdade).
 	SESSION_NAME=""
+	SESSION_FILE=""
+	# Ordem das pastas de sessão: Wayland primeiro. O Enlightenment tem
+	# enlightenment.desktop nas duas, e a edição do VoidBR é X11 (a sessão
+	# Wayland dele ainda é experimental): para ele, X11 primeiro.
+	SESSION_DIRS="${NEWROOT}/usr/share/wayland-sessions ${NEWROOT}/usr/share/xsessions"
 	if [ -r "${NEWROOT}/etc/os-release" ]; then
 		# /etc/os-release é feito pra ser "sourceado" (é a própria spec
 		# do formato) -- o shell já trata aspas simples/duplas/nenhuma
@@ -27,6 +32,7 @@ configure_normal_dm_autologin() {
 		# flavor install: EDITION="Install", mas a sessão é void-install.desktop
 		# (sem isso o fallback pegava terminal.desktop, que vem antes na ordem)
 		install) _edition_lc=void-install ;;
+		enlightenment) SESSION_DIRS="${NEWROOT}/usr/share/xsessions ${NEWROOT}/usr/share/wayland-sessions" ;;
 		esac
 		# tenta o nome do flavor e a variante voidbr-<flavor> (ex: labwc ->
 		# voidbr-labwc.desktop, vinda do voidbr-labwc-config). Compara sem
@@ -35,14 +41,17 @@ configure_normal_dm_autologin() {
 		# não existe). Nome do arquivo via ${f##*/}, sem basename (não existe
 		# no initramfs).
 		for _s in "$_edition_lc" "voidbr-${_edition_lc}"; do
-			for f in "${NEWROOT}"/usr/share/wayland-sessions/*.desktop "${NEWROOT}"/usr/share/xsessions/*.desktop; do
-				[ -f "$f" ] || continue
-				_b=${f##*/}
-				_b=${_b%.desktop}
-				if [ "$(echo "$_b" | tr '[:upper:]' '[:lower:]')" = "$_s" ]; then
-					SESSION_NAME="$_b"
-					break 2
-				fi
+			for _d in $SESSION_DIRS; do
+				for f in "$_d"/*.desktop; do
+					[ -f "$f" ] || continue
+					_b=${f##*/}
+					_b=${_b%.desktop}
+					if [ "$(echo "$_b" | tr '[:upper:]' '[:lower:]')" = "$_s" ]; then
+						SESSION_NAME="$_b"
+						SESSION_FILE="${f#"${NEWROOT}"}"
+						break 3
+					fi
+				done
 			done
 		done
 	fi
@@ -68,13 +77,14 @@ configure_normal_dm_autologin() {
 	# só o que estiver de fato ativado em
 	# /etc/runit/runsvdir/default/<dm> vai ler essa config.
 
-	# SDDM
+	# SDDM -- com o caminho completo do .desktop: com só o nome, o sddm
+	# procura primeiro em wayland-sessions e o Enlightenment abria em Wayland.
 	mkdir -p "${NEWROOT}/etc/sddm.conf.d"
 	cat >"${NEWROOT}/etc/sddm.conf.d/00-autologin" <<EOF
 [Autologin]
 Enable=true
 User=${USERNAME}
-Session=${SESSION_NAME}
+Session=${SESSION_FILE:-$SESSION_NAME}
 EOF
 
 	# GDM
