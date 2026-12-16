@@ -30,6 +30,13 @@ install() {
 		inst_hook pre-udev 01 "$moddir/mtd.sh"
 	fi
 
+	# Persistência (entrada "com persistência" do menu: rd.overlay=LABEL=VOIDBR_PERSIST):
+	# cria a partição no 1º boot, antes do dmsquash-live-root montar o live.
+	inst_multiple sfdisk partx addpart blockdev isosize blkid mkfs.ext4 udevadm sort tail
+	instmods ext4
+	inst_script "$moddir/voidbr-persist.sh" /sbin/voidbr-persist
+	inst_hook pre-udev 26 "$moddir/voidbr-persist-genrules.sh"
+
 	inst_hook pre-pivot 01 "$moddir/adduser.sh"
 	# Hook sempre instalado: além do autologin gráfico, ele desliga os
 	# DMs na entrada "Instalar" (voidbr.autoinstall). O marcador

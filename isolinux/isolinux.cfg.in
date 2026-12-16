@@ -32,6 +32,16 @@ MENU LABEL @@BOOT_TITLE@@ @@KERNVER@@ @@ARCH@@@@AUTOLOGIN_LABEL@@
 KERNEL /boot/vmlinuz
 APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@
 
+LABEL linuxpersist
+MENU LABEL @@BOOT_TITLE@@ @@KERNVER@@ @@ARCH@@ (@@T_PERSIST@@)@@AUTOLOGIN_LABEL@@
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ rd.overlay=LABEL=VOIDBR_PERSIST rd.live.overlay.nouserconfirmprompt
+
+LABEL linuxreset
+MENU LABEL @@BOOT_TITLE@@ @@KERNVER@@ @@ARCH@@ (@@T_RESET@@)@@AUTOLOGIN_LABEL@@
+KERNEL /boot/vmlinuz
+APPEND initrd=/boot/initrd root=live:CDLABEL=VOIDBR_LIVE_MULTI init=/sbin/init ro quiet splash plymouth.enable=1 rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ rd.overlay=LABEL=VOIDBR_PERSIST rd.live.overlay.nouserconfirmprompt rd.overlay.reset=1
+
 #@@NOAUTOLOGIN_BEGIN@@
 LABEL linuxnoauto
 MENU LABEL @@BOOT_TITLE@@ @@KERNVER@@ @@ARCH@@ (@@T_NORMAL@@: anon/voidlinux)

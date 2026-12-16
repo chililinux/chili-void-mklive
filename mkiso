@@ -6,7 +6,7 @@
 # mkiso
 #
 # Created: 2023/09/18 - 09:05
-# Updated: ter 15 dez 2026 22:35:49 -04
+# Updated: qua 16 dez 2026 10:14:33 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -53,7 +53,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='0.11.34-20261203'
+readonly _VERSION_='0.11.35-20261216'
 
 # Guarda os argumentos originais ANTES de qualquer filtragem, para que uma
 # eventual re-execução via elevate_to_root() (sh_checkroot) preserve exatamente
@@ -1162,22 +1162,23 @@ sh_boot_menu_noautologin_entry() {
 # bloco entre #@@LANG_BEGIN@@ e #@@LANG_END@@ de cada template é repetido
 # uma vez por idioma, trocando @@LOCALE@@, @@KEYMAP@@ e os @@T_*@@.
 # Campos: locale|keymap|nome GRUB|nome Limine/isolinux|instalar|login
-# automático|login normal|com voz -- e, a partir do 9º campo, os mesmos 4
-# textos para Limine/isolinux, que só mostram letras ocidentais (página
-# de código 437). O primeiro idioma é o padrão e usa -l/-k (LOCALE/KEYMAP).
+# automático|login normal|com voz|com persistência|zerar persistência -- e,
+# a partir do 11º campo, os mesmos 6 textos para Limine/isolinux, que só
+# mostram letras ocidentais (página de código 437). O primeiro idioma é o
+# padrão e usa -l/-k (LOCALE/KEYMAP).
 sh_boot_langs() {
 	BOOT_LANGS=(
-		"${LOCALE}|${KEYMAP}|Português (Brasil)|Portuguese (Brazil)|Instalar VoidBR|login automático|login normal|com voz"
-		"en_US.UTF-8|us|English|English|Install VoidBR|automatic login|normal login|with voice"
-		"es_ES.UTF-8|es|Español|Spanish|Instalar VoidBR|inicio de sesión automático|inicio de sesión normal|con voz"
-		"it_IT.UTF-8|it|Italiano|Italian|Installa VoidBR|accesso automatico|accesso normale|con voce"
-		"de_DE.UTF-8|de-latin1|Deutsch|German|VoidBR installieren|automatische Anmeldung|normale Anmeldung|mit Sprachausgabe"
-		"fr_FR.UTF-8|fr-latin1|Français|French|Installer VoidBR|connexion automatique|connexion normale|avec voix"
-		"ru_RU.UTF-8|ru|Русский|Russian|Установить VoidBR|автоматический вход|обычный вход|с озвучкой|Install VoidBR|automatic login|normal login|with voice"
-		"zh_CN.UTF-8|us|简体中文|Chinese (Simplified)|安装 VoidBR|自动登录|普通登录|语音朗读|Install VoidBR|automatic login|normal login|with voice"
-		"zh_TW.UTF-8|us|繁體中文|Chinese (Traditional)|安裝 VoidBR|自動登入|一般登入|語音朗讀|Install VoidBR|automatic login|normal login|with voice"
-		"ja_JP.UTF-8|jp106|日本語|Japanese|VoidBR をインストール|自動ログイン|通常ログイン|音声読み上げ|Install VoidBR|automatic login|normal login|with voice"
-		"ko_KR.UTF-8|us|한국어|Korean|VoidBR 설치|자동 로그인|일반 로그인|음성 안내|Install VoidBR|automatic login|normal login|with voice"
+		"${LOCALE}|${KEYMAP}|Português (Brasil)|Portuguese (Brazil)|Instalar VoidBR|login automático|login normal|com voz|com persistência|zerar persistência"
+		"en_US.UTF-8|us|English|English|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
+		"es_ES.UTF-8|es|Español|Spanish|Instalar VoidBR|inicio de sesión automático|inicio de sesión normal|con voz|con persistencia|borrar persistencia"
+		"it_IT.UTF-8|it|Italiano|Italian|Installa VoidBR|accesso automatico|accesso normale|con voce|con persistenza|azzera persistenza"
+		"de_DE.UTF-8|de-latin1|Deutsch|German|VoidBR installieren|automatische Anmeldung|normale Anmeldung|mit Sprachausgabe|mit Persistenz|Persistenz zurücksetzen"
+		"fr_FR.UTF-8|fr-latin1|Français|French|Installer VoidBR|connexion automatique|connexion normale|avec voix|avec persistance|réinitialiser la persistance"
+		"ru_RU.UTF-8|ru|Русский|Russian|Установить VoidBR|автоматический вход|обычный вход|с озвучкой|с сохранением изменений|сбросить сохранённые изменения|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
+		"zh_CN.UTF-8|us|简体中文|Chinese (Simplified)|安装 VoidBR|自动登录|普通登录|语音朗读|保存更改|清除已保存的更改|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
+		"zh_TW.UTF-8|us|繁體中文|Chinese (Traditional)|安裝 VoidBR|自動登入|一般登入|語音朗讀|保存變更|清除已保存的變更|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
+		"ja_JP.UTF-8|jp106|日本語|Japanese|VoidBR をインストール|自動ログイン|通常ログイン|音声読み上げ|変更を保存|保存した変更を消去|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
+		"ko_KR.UTF-8|us|한국어|Korean|VoidBR 설치|자동 로그인|일반 로그인|음성 안내|변경 사항 저장|저장된 변경 사항 초기화|Install VoidBR|automatic login|normal login|with voice|with persistence|reset persistence"
 	)
 }
 
@@ -1185,24 +1186,29 @@ sh_boot_langs() {
 sh_boot_menu_languages() {
 	local cfg="$1" kind="$2"
 	local block entry body out="" i=0 name first=""
-	local loc kmap gname aname tinst tauto tnorm tvoice ainst aauto anorm avoice
+	local loc kmap gname aname tinst tauto tnorm tvoice tpers treset
+	local ainst aauto anorm avoice apers areset
 
 	sh_boot_langs
 	block=$(sed -n '/^#@@LANG_BEGIN@@$/,/^#@@LANG_END@@$/{/^#@@LANG_\(BEGIN\|END\)@@$/d;p}' "$cfg")
 
 	for entry in "${BOOT_LANGS[@]}"; do
-		IFS='|' read -r loc kmap gname aname tinst tauto tnorm tvoice ainst aauto anorm avoice <<<"$entry"
+		IFS='|' read -r loc kmap gname aname tinst tauto tnorm tvoice tpers treset \
+			ainst aauto anorm avoice apers areset <<<"$entry"
 		name="$gname"
 		if [[ "$kind" != grub ]]; then
 			name="$aname"
-			[[ -n "$ainst" ]] && { tinst="$ainst"; tauto="$aauto"; tnorm="$anorm"; tvoice="$avoice"; }
+			[[ -n "$ainst" ]] && { tinst="$ainst"; tauto="$aauto"; tnorm="$anorm"; tvoice="$avoice"
+				tpers="$apers"; treset="$areset"; }
 		fi
 		body=$(sed -e "s|@@LOCALE@@|${loc}|g" \
 			-e "s|@@KEYMAP@@|${kmap}|g" \
 			-e "s|@@T_INSTALL@@|${tinst}|g" \
 			-e "s|@@T_AUTOLOGIN@@|${tauto}|g" \
 			-e "s|@@T_NORMAL@@|${tnorm}|g" \
-			-e "s|@@T_VOICE@@|${tvoice}|g" <<<"$block")
+			-e "s|@@T_VOICE@@|${tvoice}|g" \
+			-e "s|@@T_PERSIST@@|${tpers}|g" \
+			-e "s|@@T_RESET@@|${treset}|g" <<<"$block")
 
 		case "$kind" in
 		limine)
@@ -1429,6 +1435,12 @@ generate_squashfs() {
 	#	} 2>&1 | tee -i -a "$BOOTLOG" >$LOGGER
 }
 
+# Formato da ISO no pendrive (Limine e GRUB): -partition_offset 16 faz o
+# sistema de arquivos da ISO ser também a partição 1 (montável a partir
+# dela), e a imagem EFI vai como partição 2 anexada no fim. Assim o live
+# monta a partição 1, e não o pendrive inteiro: o kernel deixa montar outra
+# partição do mesmo pendrive -- a VOIDBR_PERSIST da persistência, criada
+# no 1º boot pelo voidbr-persist (dracut/vmklive).
 generate_iso_image() {
 	print_step "Gerando imagem ISO : ${yellow}$OUTPUT_FILE"
 	{
@@ -1444,10 +1456,11 @@ generate_iso_image() {
 				-relaxed-filenames \
 				-allow-lowercase \
 				-volid "$VOL_ID" \
+				-partition_offset 16 \
 				-b boot/limine/limine-bios-cd.bin \
 				-no-emul-boot -boot-load-size 4 -boot-info-table \
-				--efi-boot boot/limine/limine-uefi-cd.bin \
-				-efi-boot-part --efi-boot-image --protective-msdos-label \
+				-eltorito-alt-boot -e --interval:appended_partition_2:all:: -no-emul-boot \
+				-append_partition 2 0xef "$LIMINE_DIR"/limine-uefi-cd.bin \
 				-output "$OUTPUT_FILE" "$IMAGEDIR" || die "Failed to generate ISO image"
 
 			# Grava o stage BIOS/MBR direto no arquivo da ISO -- necessário
@@ -1466,13 +1479,13 @@ generate_iso_image() {
 				-relaxed-filenames \
 				-allow-lowercase \
 				-volid "$VOL_ID" \
+				-partition_offset 16 \
 				-eltorito-boot boot/isolinux/isolinux.bin \
 				-eltorito-catalog boot/isolinux/boot.cat \
 				-no-emul-boot \
 				-boot-load-size 4 -boot-info-table \
-				-eltorito-alt-boot -e boot/grub/efiboot.img \
-				-isohybrid-gpt-basdat \
-				-no-emul-boot \
+				-eltorito-alt-boot -e --interval:appended_partition_2:all:: -no-emul-boot \
+				-append_partition 2 0xef "$GRUB_DIR"/efiboot.img \
 				-isohybrid-mbr "$SYSLINUX_DATADIR"/isohdpfx.bin \
 				-output "$OUTPUT_FILE" "$IMAGEDIR" || die "Failed to generate ISO image"
 		fi
