@@ -73,7 +73,7 @@ if [ cpuid -l ]; then
 		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
 		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
 		vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n \
-		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@
+		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ @@TTY_AUTOLOGIN@@
         initrd (${voidlive})/boot/initrd
     }
     menuentry "@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) (@@T_PERSIST@@)@@AUTOLOGIN_LABEL@@" --class void --class gnu-linux --class gnu --class os  {
@@ -82,7 +82,7 @@ if [ cpuid -l ]; then
 		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
 		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
 		vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n \
-		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ rd.overlay=LABEL=VOIDBR_PERSIST rd.live.overlay.nouserconfirmprompt
+		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ @@TTY_AUTOLOGIN@@ rd.overlay=LABEL=VOIDBR_PERSIST rd.live.overlay.nouserconfirmprompt
         initrd (${voidlive})/boot/initrd
     }
     menuentry "@@BOOT_TITLE@@ @@KERNVER@@ (@@ARCH@@) (@@T_RESET@@)@@AUTOLOGIN_LABEL@@" --class void --class gnu-linux --class gnu --class os  {
@@ -91,7 +91,7 @@ if [ cpuid -l ]; then
 		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
 		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
 		vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n \
-		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ rd.overlay=LABEL=VOIDBR_PERSIST rd.live.overlay.nouserconfirmprompt rd.overlay.reset=1
+		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ @@TTY_AUTOLOGIN@@ rd.overlay=LABEL=VOIDBR_PERSIST rd.live.overlay.nouserconfirmprompt rd.overlay.reset=1
         initrd (${voidlive})/boot/initrd
     }
 #@@NOAUTOLOGIN_BEGIN@@
@@ -111,7 +111,7 @@ if [ cpuid -l ]; then
 		root=live:CDLABEL=VOIDBR_LIVE_MULTI ro init=/sbin/init \
 		splash rd.luks=0 rd.md=0 rd.dm=0 loglevel=4 gpt add_efi_memmap \
 		vconsole.unicode=1 vconsole.keymap=@@KEYMAP@@ vconsole.font=ter-v20n \
-		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ rd.live.ram
+		locale.LANG=@@LOCALE@@ @@BOOT_CMDLINE@@ @@TTY_AUTOLOGIN@@ rd.live.ram
         initrd (${voidlive})/boot/initrd
     }
 #@@LANG_END@@

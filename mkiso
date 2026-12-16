@@ -6,7 +6,7 @@
 # mkiso
 #
 # Created: 2023/09/18 - 09:05
-# Updated: qua 16 dez 2026 10:14:33 -04
+# Updated: qua 16 dez 2026 10:50:55 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -53,7 +53,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='0.11.35-20261216'
+readonly _VERSION_='0.11.36-20261216'
 
 # Guarda os argumentos originais ANTES de qualquer filtragem, para que uma
 # eventual re-execução via elevate_to_root() (sh_checkroot) preserve exatamente
@@ -1148,6 +1148,13 @@ cleanup_rootfs() {
 # traduzido entra depois, em sh_boot_menu_languages.
 sh_boot_menu_noautologin_entry() {
 	local cfg="$1"
+	# ISO sem ambiente gráfico (base): não há gerenciador de login para o
+	# login automático, então as entradas do live (normal, RAM, com e zerar
+	# persistência) fazem login automático no tty1 (live.autologin, ver
+	# dracut/vmklive/adduser.sh). O void-install só abre na entrada "Instalar".
+	local tty=""
+	$AUTOLOGIN && ! $MAKE_MULTI && ! $MAKE_X && tty=" live.autologin=anon"
+	sed -i "s/ @@TTY_AUTOLOGIN@@/${tty}/g" "$cfg"
 	if ! $AUTOLOGIN || $MAKE_MULTI; then
 		sed -i -e '/@@NOAUTOLOGIN_BEGIN@@/,/@@NOAUTOLOGIN_END@@/d' \
 			-e 's/@@AUTOLOGIN_LABEL@@//g' "$cfg"
