@@ -6,7 +6,7 @@
 # lib.sh
 #
 # Created: 2023/09/18 - 09:05
-# Updated: dom 15 nov 2026 09:15:46 -04
+# Updated: qui 17 dez 2026 22:53:21 -04
 #
 # Copyright (c) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
 # Copyright (c) 2009-2015 Juan Romero Pardines.
@@ -794,6 +794,13 @@ sh_create_etc_xbps_d_conf_00_repository_main_conf() {
 	mkdir -pv "${conf%/*}"
 	rm -f "$conf"
 	printf '%s\n' "${AREPOSITORY[@]}" >"$conf"
+	# O xbps instala do PRIMEIRO repositório da lista que tiver o pacote, mesmo
+	# que outro tenha versão maior. Como o espelho do Void vem antes do extra do
+	# VoidBR, os pacotes que o VoidBR recompila com correção (ex.: xdg-user-dirs
+	# 0.20_3, que traduz as pastas do usuário) eram trocados pelos do Void na
+	# ISO. Com bestmatching=true vence a maior versão, igual ao sistema instalado
+	# (/etc/xbps.d/bestmatching.conf). Este arquivo é removido no fim do build.
+	printf '%s\n' 'bestmatching=true' >>"$conf"
 }
 
 rk33xx_flash_uboot() {
